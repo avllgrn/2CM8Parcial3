@@ -1,54 +1,39 @@
 from subprocess import run
-from random import randrange
-from Clases.ClaseLSE import LSE
+from Clases.ClaseArbol import Arbol
 
 if __name__ == '__main__':
     run('cls', shell=True)
+    A = Arbol()
+    A.inserta(50)
+    A.inserta(30)
+    A.inserta(20)
+    A.inserta(25)
+    A.inserta(40)
+    A.inserta(35)
+    A.inserta(70)
+    A.inserta(60)
+    A.inserta(55)
+    A.inserta(80)
+    A.inserta(90)
 
-    L = LSE()
-
-    for i in range(randrange(10)):
-        x = randrange(10)
-        print(f'Se inserta {x}')
-        L.insertaPrimero(x)
-        L.muestraLista()
-
-    for dato in L:
-        print(dato, end='')
-    print('\n\n')
-
-    print(f'Hay {L.cuentaNodos()} nodo(s)')
-    print(f'Hay {len(L)} nodo(s)')
-    print('\n\n')
-
-    for i in range(len(L)):
-        x = randrange(10)
-        print(f'¿Está {x} en L? {L.busca(x)}')
-        print(f'¿Está {x} en L? {x in L}')
-    print('\n\n')
-
-    e = int(input('Cuál borras? '))
-    while e in L:
-        L.elimina(e)
+    A.muestraPreOrdem()
     print()
-    print(L)
+    A.muestraPostOrdem()
+    print()
+    A.muestraInOrdem()
+    print()
+    A.muestraAmplitud()
     print()
 
-    while not L.estaVacia():
-        print(f'Sale {L.eliminaUltimo()}')
-        print(L)
-    print('\n\n')
+    print(f'La altura es: {A.altura()}')
+    print(f'Hay {A.cuenta()} nodos.')
+    print(f'Suman {A.acumula()}.')
+    print(f'Promedian {A.acumula()/A.cuenta()}.')
+    print(f'El menor es: {A.menor()}')
+    print(f'El mayor es: {A.mayor()}')
 
-    print()
-    print(L)
-    print()
+    x = int(input('Cual buscas? '))
+    print(f'Está {x}? {A.busca(x)}, en nivel {A.profundidad(x)} ')
 
-    for i in range(10):
-        d = randrange(100)
-        print(f'Se inserta {d}')
-        L.inserta(d)
-        print()
-        print(L)
-        print()
 
-    print('\n\nFin de programa\n\n')
+    print('\n\nFin del programa\n\n')
