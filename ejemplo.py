@@ -1,39 +1,25 @@
 from subprocess import run
-from Clases.ClaseArbol import Arbol
+
+def contDescRecursivo(n):
+    print(f'{n}')
+
+    if n>0:
+        contDescRecursivo(n-1)
+
+def contAscRecursivo(n):
+    if n>0:
+        contAscRecursivo(n-1)
+
+    print(f'{n}')
 
 if __name__ == '__main__':
     run('cls', shell=True)
-    A = Arbol()
-    A.inserta(50)
-    A.inserta(30)
-    A.inserta(20)
-    A.inserta(25)
-    A.inserta(40)
-    A.inserta(35)
-    A.inserta(70)
-    A.inserta(60)
-    A.inserta(55)
-    A.inserta(80)
-    A.inserta(90)
 
-    A.muestraPreOrdem()
-    print()
-    A.muestraPostOrdem()
-    print()
-    A.muestraInOrdem()
-    print()
-    A.muestraAmplitud()
-    print()
+    n = int(input('Dame n '))
+    print('\n\n')
 
-    print(f'La altura es: {A.altura()}')
-    print(f'Hay {A.cuenta()} nodos.')
-    print(f'Suman {A.acumula()}.')
-    print(f'Promedian {A.acumula()/A.cuenta()}.')
-    print(f'El menor es: {A.menor()}')
-    print(f'El mayor es: {A.mayor()}')
+    contDescRecursivo( n )
+    print('\n\n')
 
-    x = int(input('Cual buscas? '))
-    print(f'Está {x}? {A.busca(x)}, en nivel {A.profundidad(x)} ')
-
-
-    print('\n\nFin del programa\n\n')
+    contAscRecursivo( n )
+    print('\n\n')
