@@ -1,16 +1,11 @@
 from subprocess import run
 
-def contDescRecursivo(n):
-    print(f'{n}')
+def factorial(n):
+    print(f'Recibo {n}')
+    if n>1:
+        return n * factorial(n-1)
 
-    if n>0:
-        contDescRecursivo(n-1)
-
-def contAscRecursivo(n):
-    if n>0:
-        contAscRecursivo(n-1)
-
-    print(f'{n}')
+    return n
 
 if __name__ == '__main__':
     run('cls', shell=True)
@@ -18,8 +13,5 @@ if __name__ == '__main__':
     n = int(input('Dame n '))
     print('\n\n')
 
-    contDescRecursivo( n )
-    print('\n\n')
-
-    contAscRecursivo( n )
+    print( f'f = {factorial( n )}' )
     print('\n\n')
