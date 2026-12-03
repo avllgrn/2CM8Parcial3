@@ -1,18 +1,19 @@
 from subprocess import run
 
-def tablaRecursiva(a, b):
-    if b>1:
-        tablaRecursiva(a, b-1)
-    print(f'{a} x {b}\t= {a*b}')
+def funcion(a, b):
+    if b>0:
+        print(f'{a} + funcion({a}, {b-1})')
+        c = a + funcion(a, b-1)
+        print(f'Se retorna {c}')
+        return c
 
-def tabla(n):
-    tablaRecursiva(n, 10)
+    print(f'\n{b}')
+    return b
 
 if __name__ == '__main__':
     run('cls', shell=True)
 
-    x = int(input('¿Que tabla quieres ver? '))
-    print('\n\n')
+    a = int(input('Dame a '))
+    b = int(input('Dame b '))
 
-    tabla(x)
-    print('\n\n')
+print('\n\n', funcion(a, b) )
