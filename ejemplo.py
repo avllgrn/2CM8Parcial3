@@ -1,17 +1,18 @@
 from subprocess import run
 
-def factorial(n):
-    print(f'Recibo {n}')
-    if n>1:
-        return n * factorial(n-1)
+def tablaRecursiva(a, b):
+    if b>1:
+        tablaRecursiva(a, b-1)
+    print(f'{a} x {b}\t= {a*b}')
 
-    return n
+def tabla(n):
+    tablaRecursiva(n, 10)
 
 if __name__ == '__main__':
     run('cls', shell=True)
 
-    n = int(input('Dame n '))
+    x = int(input('¿Que tabla quieres ver? '))
     print('\n\n')
 
-    print( f'f = {factorial( n )}' )
+    tabla(x)
     print('\n\n')
